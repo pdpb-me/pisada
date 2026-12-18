@@ -1,0 +1,33 @@
+# One-off test that Pisada can talk to Suunto directly (scripts/suunto-connect.mjs).
+# How: open "Run workflow" here first, then approve Pisada on Suunto's page, copy the address
+# it sends you to (it shows "404", that's expected) and paste it into the box below. The code
+# in it works once and only for a few minutes. Saves nothing.
+name: Suunto connect (test)
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: 'The address Suunto sent you to (or just the code after code=)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # The client ID is a public name for the app, not a secret
+      SUUNTO_CLIENT_ID: 1a5f83f3-a0e5-4a50-b3b3-e845858dea08
+      SUUNTO_CLIENT_SECRET: ${{ secrets.SUUNTO_CLIENT_SECRET }}
+      SUUNTO_SUBSCRIPTION_KEY: ${{ secrets.SUUNTO_SUBSCRIPTION_KEY }}
+      CODE: ${{ inputs.code }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Connect and look
+        run: node scripts/suunto-connect.mjs
