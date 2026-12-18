@@ -8,6 +8,7 @@ import type {
   PainTarget,
   ProgressData,
   Proposal,
+  ReminderPhone,
   Review,
   RunChanges,
   RunStep,
@@ -66,6 +67,8 @@ export interface Backend {
   saveClean(runLogId: string, clean: boolean | null): Promise<void>
   saveWeight(date: string, kg: number | null): Promise<void>
   syncNow(): Promise<{ count: number; synced_at: string }>
+  saveReminders(phone: ReminderPhone): Promise<void> // this phone gets reminders (one row per phone; saving again updates it)
+  removeReminders(endpoint: string): Promise<void> // this phone no longer does
   sendChat(text: string, onReply: (soFar: string) => void): Promise<void> // saves the message and the coach's reply, which arrives a piece at a time
   decideProposal(id: string, apply: boolean): Promise<void> // all or nothing; if the plan changed in the meantime, nothing is applied and its status says so
 }

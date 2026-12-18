@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { RemindersCard } from '@/components/reminders-card'
 import { data as store } from '@/data/store'
 import type { ProgressData } from '@/data/types'
 import { useNextTest, useProgress, useReview, useRunSteps, useWeekDots } from '@/hooks/use-data'
@@ -145,6 +146,7 @@ function Overview({ data, onOpen }: { data: ProgressData; onOpen: (s: Screen) =>
       <TestCard data={data} />
       <LadderCard data={data} />
       <WeightCard data={data} onOpen={() => onOpen({ kind: 'weight' })} />
+      <RemindersCard />
       {import.meta.env.MODE !== 'demo' && (
         <Button variant="ghost" className="mt-4 h-11 self-center text-muted-foreground" onClick={() => store.auth.signOut()}>
           Log out

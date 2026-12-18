@@ -270,3 +270,14 @@ describe('the simulated weeks', () => {
     }
   })
 })
+
+describe('reminders', () => {
+  it('a phone can turn them on twice and off, without touching the logs', async () => {
+    const phone = { endpoint: 'https://push.example/abc', p256dh: 'key', auth: 'auth', timezone: 'Europe/Madrid' }
+    await api.saveReminders(phone)
+    await api.saveReminders({ ...phone, timezone: 'Europe/Rome' })
+    await api.removeReminders(phone.endpoint)
+    await api.removeReminders(phone.endpoint) // already off: not an error
+    expect(db.session_logs).toHaveLength(0)
+  })
+})

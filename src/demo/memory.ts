@@ -3,7 +3,7 @@
 // the same limits as the database (supabase/migrations). No network.
 import type { Backend } from '@/data/api'
 import { check, checkDetails, checkInRow, checkInTiming, checkInUpdate, clearsOnStatus, happened, isRun, kindOf, LIMITS, pairWatch, ratingsFor, WATCH_SPORT } from '@/data/rules'
-import type { ChatMessage, CheckIns, DayDot, DaySession, WatchActivity } from '@/data/types'
+import type { ChatMessage, CheckIns, DayDot, DaySession, ReminderPhone, WatchActivity } from '@/data/types'
 import type { Db } from '@/demo/db'
 import { DEMO_USER } from '@/demo/db'
 import { now } from '@/lib/clock'
@@ -47,6 +47,7 @@ const DEMO_REPLY =
 
 export function createMemoryBackend(db: () => Db, options: { latencyMs?: () => number; replyPauseMs?: number } = {}): Backend {
   const chat: ChatMessage[] = []
+  const phones = new Map<string, ReminderPhone>()
   // A pause like a real network's, so loading states can be seen (?latency=600)
   const wait = () => new Promise<void>((r) => setTimeout(r, options.latencyMs?.() ?? 0))
 
@@ -475,6 +476,17 @@ export function createMemoryBackend(db: () => Db, options: { latencyMs?: () => n
       if (row) Object.assign(row, { synced_at: at, via: 'app', count: 0 })
       else d.sync_status.push({ source: 'intervals', synced_at: at, via: 'app', count: 0, user_id: DEMO_USER })
       return { count: 0, synced_at: at }
+    },
+
+    // The demo sends nothing: it only remembers which phones asked, so the card can be seen
+    async saveReminders(phone) {
+      await wait()
+      phones.set(phone.endpoint, phone)
+    },
+
+    async removeReminders(endpoint) {
+      await wait()
+      phones.delete(endpoint)
     },
   }
   return backend
