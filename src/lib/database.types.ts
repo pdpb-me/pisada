@@ -394,6 +394,33 @@ export type Database = {
           },
         ]
       }
+      suunto_auth: {
+        Row: {
+          access_token: string
+          expires_at: string
+          refresh_token: string
+          suunto_user: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          access_token: string
+          expires_at: string
+          refresh_token: string
+          suunto_user: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          access_token?: string
+          expires_at?: string
+          refresh_token?: string
+          suunto_user?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       symptoms: {
         Row: {
           body_area: string

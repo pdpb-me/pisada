@@ -118,6 +118,10 @@ sync_status       (user_id, source) pk, synced_at, count, via (daily|app)
                   ← last copy from intervals.icu: the daily GitHub Action or "Sync now"
                     (Edge Function sync-intervals; secret INTERVALS_API_KEY in Supabase)
 
+suunto_auth       user_id pk, suunto_user, access_token, refresh_token, expires_at, updated_at
+                  ← Pisada's access to Suunto (18 Dec): locked, RLS on with no policy, service role
+                    only (the GitHub Action). Written by the "Suunto connect" Action; renewed by the sync
+
 tests             id, date, test ('sl_heel_raise'), side, value, unit, plan_session_id?
 
 weights           id, date (one per day), kg   ← optional, morning check-in, a few times a week
