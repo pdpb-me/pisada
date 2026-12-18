@@ -1,5 +1,6 @@
 import { toast } from 'sonner'
 import type { Backend } from '@/data/api'
+import type { ReminderPhone } from '@/data/types'
 import { backend } from '@/data/backend'
 
 // The app's door to the data.
@@ -152,6 +153,18 @@ export function syncNow() {
       changed(['activities', 'sync_status'])
     }
   })
+}
+
+// Reminders on this phone, on or off. Not in the queue of writes: no screen reloads for it.
+export async function setReminders(phone: ReminderPhone | { endpoint: string; off: true }) {
+  try {
+    if ('off' in phone) await backend.removeReminders(phone.endpoint)
+    else await backend.saveReminders(phone)
+    return true
+  } catch (e) {
+    failed('Reminders not changed', e)
+    return false
+  }
 }
 
 // A message to the coach. Not one of the writes above: the reply can take a while, and

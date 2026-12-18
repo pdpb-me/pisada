@@ -78,3 +78,6 @@ export type TestRow = { date: string; side: string | null; value: number; plan_s
 export type RunChanges = { run_step?: number; clean?: boolean | null }
 export type PainTarget = { body_area: string; side: string | null }
 export type TestTarget = { test: string; unit: string }
+
+// A phone that turned reminders on: where the browser says to send them, and its clock
+export type ReminderPhone = { endpoint: string; p256dh: string; auth: string; timezone: string }

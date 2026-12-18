@@ -668,4 +668,12 @@ export const backend: Backend = {
     }
     return { count: data?.count ?? 0, synced_at: data?.synced_at ?? now().toISOString() }
   },
+
+  async saveReminders(phone) {
+    check(await supabase.from('push_subscriptions').upsert(phone, { onConflict: 'endpoint' }))
+  },
+
+  async removeReminders(endpoint) {
+    check(await supabase.from('push_subscriptions').delete().eq('endpoint', endpoint))
+  },
 }
